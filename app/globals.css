@@ -1,0 +1,122 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-inter), 'Inter', system-ui, sans-serif;
+  --font-heading: var(--font-archivo), 'Archivo', system-ui, sans-serif;
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+  --color-seat-available: var(--seat-available);
+  --color-seat-selected: var(--seat-selected);
+  --color-seat-unavailable: var(--seat-unavailable);
+  --color-success: var(--success);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+}
+
+/*
+  Brand system — The Guardian Coach
+  Primary:  Guardian navy  #12355B
+  Accent:   Marigold       #F2A900 (road-sign amber)
+  Neutrals: Paper #F5F6F8, White #FFFFFF, Ink #0E1B2C
+  Functional seat colours follow the brief: green available, blue selected, red unavailable.
+*/
+:root {
+  color-scheme: light;
+  --background: #f5f6f8;
+  --foreground: #0e1b2c;
+  --card: #ffffff;
+  --card-foreground: #0e1b2c;
+  --popover: #ffffff;
+  --popover-foreground: #0e1b2c;
+  --primary: #12355b;
+  --primary-foreground: #ffffff;
+  --secondary: #e7ecf3;
+  --secondary-foreground: #12355b;
+  --muted: #eceff3;
+  --muted-foreground: #4a5668;
+  --accent: #f2a900;
+  --accent-foreground: #0e1b2c;
+  --destructive: #c0352b;
+  --destructive-foreground: #ffffff;
+  --border: #d9dee6;
+  --input: #c9d0db;
+  --ring: #1d5fd1;
+  --ink: #0e1b2c;
+  --ink-foreground: #f5f6f8;
+  --seat-available: #1f8a4c;
+  --seat-selected: #1d5fd1;
+  --seat-unavailable: #c0352b;
+  --success: #1f8a4c;
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.01em;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility font-heading {
+  font-family: var(--font-heading);
+}
+
+/* Ticket perforation used on the booking search panel — the site's signature element. */
+@utility ticket-perforation {
+  background-image: radial-gradient(circle, var(--border) 1.5px, transparent 1.6px);
+  background-size: 10px 10px;
+  background-repeat: repeat-y;
+  background-position: center;
+}
