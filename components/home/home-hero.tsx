@@ -29,7 +29,7 @@ export function HomeHero() {
         <div className="relative overflow-hidden rounded-2xl bg-card text-card-foreground shadow-2xl">
           <div className="flex items-center justify-between border-b border-dashed border-border bg-secondary px-5 py-3">
             <h2 className="font-heading text-base font-bold text-secondary-foreground">Book your ticket</h2>
-            <span className="text-xs font-medium text-muted-foreground">One-way · Times in EAT</span>
+            <span className="text-xs font-medium text-muted-foreground">One-way</span>
           </div>
           <div className="p-5">
             <TripSearch />

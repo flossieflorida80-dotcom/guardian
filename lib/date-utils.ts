@@ -45,7 +45,11 @@ export function formatTravelDate(isoDate: string): string {
 }
 
 export function formatTime(time: string | null): string {
-  return time ? `${time} EAT` : 'To be confirmed'
+  if (!time) return 'To be confirmed'
+  const [hours, minutes] = time.split(':').map(Number)
+  const period = hours >= 12 ? 'pm' : 'am'
+  const hours12 = hours % 12 || 12
+  return `${hours12}:${minutes.toString().padStart(2, '0')} ${period}`
 }
 
 export function formatDuration(minutes: number | null): string {
@@ -69,5 +73,8 @@ export function formatSubmission(now: Date = new Date()) {
     minute: '2-digit',
     hour12: false,
   }).format(now)
-  return { date, time: `${time} EAT` }
+  const [hours, minutes] = time.split(':').map(Number)
+  const period = hours >= 12 ? 'pm' : 'am'
+  const hours12 = hours % 12 || 12
+  return { date, time: `${hours12}:${minutes.toString().padStart(2, '0')} ${period}` }
 }
