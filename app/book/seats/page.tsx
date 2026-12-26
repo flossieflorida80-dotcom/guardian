@@ -8,6 +8,7 @@ import { getDestinationName } from '@/data/destinations'
 import { findRoute } from '@/data/routes'
 import { getSchedule } from '@/data/schedules'
 import { isBookableDate } from '@/lib/date-utils'
+import { formatTime } from '@/lib/date-utils'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { Suspense } from 'react'
 
@@ -71,7 +72,7 @@ function SeatsContent() {
             {' · '}
             <span className="font-semibold">Date:</span> {date}
             {' · '}
-            <span className="font-semibold">Departure:</span> {schedule.departureTime}
+            <span className="font-semibold">Departure:</span> {formatTime(schedule.departureTime)}
             {' · '}
             <span className="font-semibold">Passengers:</span> {passengers}
           </p>

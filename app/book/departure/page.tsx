@@ -8,6 +8,7 @@ import { findRoute } from '@/data/routes'
 import { getSchedulesForRoute } from '@/data/schedules'
 import { isBookableDate } from '@/lib/date-utils'
 import { formatKes, quoteForRoute } from '@/lib/pricing'
+import { formatTime } from '@/lib/date-utils'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { Suspense } from 'react'
 
@@ -83,7 +84,7 @@ function DepartureContent() {
               >
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                   <div>
-                    <p className="text-2xl font-bold">{schedule.departureTime}</p>
+                    <p className="text-2xl font-bold">{formatTime(schedule.departureTime)}</p>
                     <p className="text-sm text-muted-foreground">
                       Bus Class: <span className="font-semibold text-foreground">{schedule.vehicleType}</span>
                     </p>

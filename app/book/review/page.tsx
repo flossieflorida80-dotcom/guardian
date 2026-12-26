@@ -30,6 +30,7 @@ function ReviewContent() {
 
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [acceptTerms, setAcceptTerms] = useState(false)
 
   const route = from && to ? findRoute(from, to) : null
   const schedule = scheduleId ? getSchedule(scheduleId) : null
@@ -42,6 +43,10 @@ function ReviewContent() {
     e.preventDefault()
     if (!from || !to || !date || !passengers || !scheduleId || !seats || !fullName || !phone || !email || !mpesaPhone) {
       setError('Missing required information')
+      return
+    }
+    if (!acceptTerms) {
+      setError('Please accept the booking terms to continue')
       return
     }
 
@@ -66,6 +71,7 @@ function ReviewContent() {
           idempotencyKey: `${from}-${to}-${date}-${scheduleId}-${seats}-${Date.now()}`,
           startedAt: Date.now(),
           honeypot: '',
+          acceptTerms: true,
         }),
       })
 
@@ -150,6 +156,19 @@ function ReviewContent() {
               <p className="text-sm font-medium text-destructive">{error}</p>
             </div>
           )}
+
+          <div className="mb-6 flex items-start gap-3">
+            <input
+              type="checkbox"
+              id="acceptTerms"
+              checked={acceptTerms}
+              onChange={(e) => setAcceptTerms(e.target.checked)}
+              className="mt-1"
+            />
+            <label htmlFor="acceptTerms" className="text-sm leading-relaxed">
+              I accept the booking terms and conditions. I understand that this booking is only valid after full payment has been completed and verified by The Guardian Coach.
+            </label>
+          </div>
 
           <div className="flex gap-4">
             <button
