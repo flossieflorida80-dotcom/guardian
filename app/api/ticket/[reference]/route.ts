@@ -103,7 +103,7 @@ export async function GET(
     doc.setFont('helvetica', 'normal')
     doc.setTextColor(100, 100, 100)
     doc.text('The Guardian Coach - Safe, Reliable, Comfortable', 105, y, { align: 'center' })
-    doc.text('For inquiries: 0111 056 560 | bookings@theguardian.co.ke', 105, y + 5, { align: 'center' })
+    doc.text('For inquiries: 0735 242 920 | info@theguardiancoach.com', 105, y + 5, { align: 'center' })
 
     // Generate PDF buffer
     const pdfBuffer = Buffer.from(doc.output('arraybuffer'))

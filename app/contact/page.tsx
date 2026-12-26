@@ -1,4 +1,4 @@
-import { ExternalLink as Facebook, Mail, MapPin, Phone } from 'lucide-react'
+import { ExternalLink as Facebook, Mail, MapPin, Phone, MessageCircle } from 'lucide-react'
 import type { Metadata } from 'next'
 import { PageHeader } from '@/components/page-header'
 import { company } from '@/data/company'
@@ -31,6 +31,16 @@ export default function ContactPage() {
           <a href={company.facebook} target="_blank" rel="noopener noreferrer" className="mt-2 flex items-center gap-2 text-sm font-medium hover:underline">
             <Facebook className="size-4" aria-hidden="true" /> Facebook
           </a>
+          {company.whatsapp && (
+            <a
+              href={`https://wa.me/${company.whatsapp}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-2 flex items-center gap-2 text-sm font-medium hover:underline"
+            >
+              <MessageCircle className="size-4" aria-hidden="true" /> WhatsApp
+            </a>
+          )}
         </section>
         <section className="flex flex-col gap-3 rounded-xl border bg-card p-6">
           <MapPin className="size-6 text-primary" aria-hidden="true" />

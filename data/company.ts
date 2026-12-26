@@ -5,13 +5,11 @@ export const company = {
   headOffice: 'Railways, Nairobi',
   email: 'info@theguardiancoach.com',
   phones: [
-    { display: '0722 221 290', tel: '+254722221290' },
-    { display: '0726 511 628', tel: '+254726511628' },
-    { display: '0111 056 560', tel: '+254111056560' },
+    { display: '0735 242 920', tel: '+254735242920' },
   ],
-  bookingLine: { display: '0111 056 560', tel: '+254111056560' },
-  /** No WhatsApp number is published by the operator. Add one here once authorised. */
-  whatsapp: null as string | null,
+  bookingLine: { display: '0735 242 920', tel: '+254735242920' },
+  /** WhatsApp number for customer support */
+  whatsapp: '254735242920',
   facebook: 'https://www.facebook.com/theguardiancoachLTD/',
   amenities: ['Daily services across Kenya', 'Comfortable executive coaches', 'Professional customer service', 'Safe and reliable travel'],
 } as const

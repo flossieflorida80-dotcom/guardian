@@ -1,4 +1,4 @@
-import { Mail, MapPin, Phone } from 'lucide-react'
+import { Mail, MapPin, Phone, MessageCircle } from 'lucide-react'
 import Link from 'next/link'
 import { company } from '@/data/company'
 import { getDestinationName } from '@/data/destinations'
@@ -58,6 +58,19 @@ export function SiteFooter() {
                 </a>
               </li>
             ))}
+            {company.whatsapp && (
+              <li>
+                <a
+                  href={`https://wa.me/${company.whatsapp}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 hover:text-ink-foreground"
+                >
+                  <MessageCircle className="size-4" aria-hidden="true" />
+                  WhatsApp
+                </a>
+              </li>
+            )}
             <li>
               <a href={`mailto:${company.email}`} className="flex items-center gap-2 hover:text-ink-foreground">
                 <Mail className="size-4" aria-hidden="true" />

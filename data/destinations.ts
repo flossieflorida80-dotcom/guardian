@@ -7,6 +7,7 @@ export const destinations: Destination[] = [
     county: 'Nairobi County',
     region: 'Nairobi',
     summary: "Kenya's capital and the home of our head office at Railways.",
+    image: '/images/hero-coach.png',
   },
   // NYANZA REGION
   {
@@ -15,6 +16,7 @@ export const destinations: Destination[] = [
     county: 'Kisumu County',
     region: 'Nyanza',
     summary: 'The lakeside city on the shores of Lake Victoria and the hub of the Nyanza region.',
+    image: '/images/dest-kisumu.png',
   },
   {
     id: 'kisii',
@@ -22,6 +24,7 @@ export const destinations: Destination[] = [
     county: 'Kisii County',
     region: 'Nyanza',
     summary: 'A busy highland town set among the green hills of south-western Kenya.',
+    image: '/images/dest-kisii.png',
   },
   {
     id: 'keroka',
@@ -29,6 +32,7 @@ export const destinations: Destination[] = [
     county: 'Kisii County',
     region: 'Nyanza',
     summary: 'A town along the Kisii-Migori highway, a key junction in south-western Kenya.',
+    image: '/images/dest-kisii.png',
   },
   {
     id: 'kijauri',
@@ -36,6 +40,7 @@ export const destinations: Destination[] = [
     county: 'Kisii County',
     region: 'Nyanza',
     summary: 'A trading center along the major highway connecting Kisii to other Nyanza towns.',
+    image: '/images/dest-kisii.png',
   },
   {
     id: 'oyugis',
@@ -43,6 +48,7 @@ export const destinations: Destination[] = [
     county: 'Homa Bay County',
     region: 'Nyanza',
     summary: 'A growing town in Homa Bay County along the Kisii-Kisumu road.',
+    image: '/images/dest-kisumu.png',
   },
   {
     id: 'rongo',
@@ -50,6 +56,7 @@ export const destinations: Destination[] = [
     county: 'Migori County',
     region: 'Nyanza',
     summary: 'A town in Migori County along the Kisii-Migori highway.',
+    image: '/images/dest-kisii.png',
   },
   {
     id: 'awendo',
@@ -57,6 +64,7 @@ export const destinations: Destination[] = [
     county: 'Migori County',
     region: 'Nyanza',
     summary: 'A town in Migori County known for sugarcane farming.',
+    image: '/images/dest-kisii.png',
   },
   {
     id: 'migori',
@@ -64,6 +72,7 @@ export const destinations: Destination[] = [
     county: 'Migori County',
     region: 'Nyanza',
     summary: 'A major town in south-western Kenya, near the Tanzanian border.',
+    image: '/images/dest-kisii.png',
   },
   {
     id: 'sirare',
@@ -71,6 +80,7 @@ export const destinations: Destination[] = [
     county: 'Migori County',
     region: 'Nyanza',
     summary: 'A border town at the Kenya-Tanzania crossing point in Migori County.',
+    image: '/images/dest-kisii.png',
   },
   {
     id: 'homa-bay',
@@ -78,6 +88,7 @@ export const destinations: Destination[] = [
     county: 'Homa Bay County',
     region: 'Nyanza',
     summary: 'The capital of Homa Bay County on the shores of Lake Victoria.',
+    image: '/images/dest-kisumu.png',
   },
   {
     id: 'rodi',
@@ -85,6 +96,7 @@ export const destinations: Destination[] = [
     county: 'Homa Bay County',
     region: 'Nyanza',
     summary: 'A town along the Homa Bay-Kisumu road.',
+    image: '/images/dest-kisumu.png',
   },
   {
     id: 'kendu-bay',
@@ -92,6 +104,7 @@ export const destinations: Destination[] = [
     county: 'Homa Bay County',
     region: 'Nyanza',
     summary: 'A lakeside town on the shores of Lake Victoria in Homa Bay County.',
+    image: '/images/dest-kisumu.png',
   },
   {
     id: 'nyamira',
@@ -99,6 +112,7 @@ export const destinations: Destination[] = [
     county: 'Nyamira County',
     region: 'Nyanza',
     summary: 'The capital of Nyamira County in the highlands of western Kenya.',
+    image: '/images/dest-kisii.png',
   },
   {
     id: 'sori',
@@ -106,6 +120,7 @@ export const destinations: Destination[] = [
     county: 'Siaya County',
     region: 'Nyanza',
     summary: 'A fishing town on the shores of Lake Victoria in Siaya County.',
+    image: '/images/dest-kisumu.png',
   },
   {
     id: 'mbita',
@@ -113,6 +128,7 @@ export const destinations: Destination[] = [
     county: 'Homa Bay County',
     region: 'Nyanza',
     summary: 'A town on Mfangano Island and the shores of Lake Victoria.',
+    image: '/images/dest-kisumu.png',
   },
   {
     id: 'rangwe',
@@ -120,6 +136,7 @@ export const destinations: Destination[] = [
     county: 'Homa Bay County',
     region: 'Nyanza',
     summary: 'A town in Homa Bay County along the road to Kisumu.',
+    image: '/images/dest-kisumu.png',
   },
   // WESTERN KENYA
   {
@@ -128,6 +145,7 @@ export const destinations: Destination[] = [
     county: 'Kakamega County',
     region: 'Western',
     summary: 'The capital of Kakamega County, home to the Kakamega Forest.',
+    image: '/images/dest-busia.png',
   },
   {
     id: 'mbale',
@@ -135,6 +153,7 @@ export const destinations: Destination[] = [
     county: 'Vihiga County',
     region: 'Western',
     summary: 'A town in Vihiga County along the Kisumu-Kakamega road.',
+    image: '/images/dest-busia.png',
   },
   {
     id: 'maseno',
@@ -142,6 +161,7 @@ export const destinations: Destination[] = [
     county: 'Kisumu County',
     region: 'Western',
     summary: 'A town along the Kisumu-Busia highway, home to Maseno University.',
+    image: '/images/dest-kisumu.png',
   },
   {
     id: 'ugunja',
@@ -149,6 +169,7 @@ export const destinations: Destination[] = [
     county: 'Siaya County',
     region: 'Western',
     summary: 'A town in Siaya County along the Kisumu-Busia highway.',
+    image: '/images/dest-busia.png',
   },
   {
     id: 'bumala',
@@ -156,6 +177,7 @@ export const destinations: Destination[] = [
     county: 'Busia County',
     region: 'Western',
     summary: 'A town along the Kisumu-Busia highway.',
+    image: '/images/dest-busia.png',
   },
   {
     id: 'busia',
@@ -163,6 +185,7 @@ export const destinations: Destination[] = [
     county: 'Busia County',
     region: 'Western',
     summary: "A border town in the Western region, at Kenya's crossing into Uganda.",
+    image: '/images/dest-busia.png',
   },
   {
     id: 'malaba',
@@ -170,6 +193,7 @@ export const destinations: Destination[] = [
     county: 'Busia County',
     region: 'Western',
     summary: 'A major border town at the Kenya-Uganda crossing point.',
+    image: '/images/dest-busia.png',
   },
   {
     id: 'webuye',
@@ -177,6 +201,7 @@ export const destinations: Destination[] = [
     county: 'Bungoma County',
     region: 'Western',
     summary: 'An industrial town in Bungoma County along the Nairobi-Malaba highway.',
+    image: '/images/dest-busia.png',
   },
   {
     id: 'bungoma',
@@ -184,6 +209,7 @@ export const destinations: Destination[] = [
     county: 'Bungoma County',
     region: 'Western',
     summary: 'The capital of Bungoma County in western Kenya.',
+    image: '/images/dest-busia.png',
   },
   {
     id: 'bumula',
@@ -191,6 +217,7 @@ export const destinations: Destination[] = [
     county: 'Bungoma County',
     region: 'Western',
     summary: 'A town in Bungoma County near the Uganda border.',
+    image: '/images/dest-busia.png',
   },
   {
     id: 'siaya',
@@ -198,6 +225,7 @@ export const destinations: Destination[] = [
     county: 'Siaya County',
     region: 'Western',
     summary: 'The capital of Siaya County in western Kenya.',
+    image: '/images/dest-busia.png',
   },
   {
     id: 'bondo',
@@ -205,6 +233,7 @@ export const destinations: Destination[] = [
     county: 'Siaya County',
     region: 'Western',
     summary: 'A town in Siaya County on the shores of Lake Victoria.',
+    image: '/images/dest-busia.png',
   },
   {
     id: 'luanda',
@@ -212,6 +241,7 @@ export const destinations: Destination[] = [
     county: 'Vihiga County',
     region: 'Western',
     summary: 'A town in Vihiga County along the Kisumu-Kakamega road.',
+    image: '/images/dest-busia.png',
   },
   {
     id: 'luanda-kotieno',
@@ -219,6 +249,7 @@ export const destinations: Destination[] = [
     county: 'Siaya County',
     region: 'Western',
     summary: 'A lakeside town in Siaya County with a ferry across Lake Victoria.',
+    image: '/images/dest-busia.png',
   },
   {
     id: 'usenge',
@@ -226,6 +257,7 @@ export const destinations: Destination[] = [
     county: 'Siaya County',
     region: 'Western',
     summary: 'A fishing town on the shores of Lake Victoria in Siaya County.',
+    image: '/images/dest-busia.png',
   },
   {
     id: 'kimilili',
@@ -233,6 +265,7 @@ export const destinations: Destination[] = [
     county: 'Bungoma County',
     region: 'Western',
     summary: 'A town in Bungoma County in the Mt. Elgon region.',
+    image: '/images/dest-busia.png',
   },
   // RIFT VALLEY
   {
@@ -241,6 +274,7 @@ export const destinations: Destination[] = [
     county: 'Kericho County',
     region: 'Rift Valley',
     summary: 'The tea capital of Kenya, home to vast tea plantations.',
+    image: '/images/hero-coach.png',
   },
   {
     id: 'eldoret',
@@ -248,6 +282,7 @@ export const destinations: Destination[] = [
     county: 'Uasin Gishu County',
     region: 'Rift Valley',
     summary: 'A major city in the Rift Valley, home to Moi International Airport.',
+    image: '/images/hero-coach.png',
   },
   {
     id: 'narok',
@@ -255,6 +290,7 @@ export const destinations: Destination[] = [
     county: 'Narok County',
     region: 'Rift Valley',
     summary: 'The gateway to the Maasai Mara National Reserve.',
+    image: '/images/hero-coach.png',
   },
   {
     id: 'sotik',
@@ -262,6 +298,7 @@ export const destinations: Destination[] = [
     county: 'Bomet County',
     region: 'Rift Valley',
     summary: 'A town in Bomet County along the Kericho-Kisii road.',
+    image: '/images/hero-coach.png',
   },
   {
     id: 'kapsabet',
@@ -269,6 +306,7 @@ export const destinations: Destination[] = [
     county: 'Nandi County',
     region: 'Rift Valley',
     summary: 'The capital of Nandi County in the Rift Valley.',
+    image: '/images/hero-coach.png',
   },
   {
     id: 'nakuru',
@@ -276,6 +314,7 @@ export const destinations: Destination[] = [
     county: 'Nakuru County',
     region: 'Rift Valley',
     summary: 'A major city in the Rift Valley, home to Lake Nakuru National Park.',
+    image: '/images/hero-coach.png',
   },
   {
     id: 'kitale',
@@ -283,6 +322,7 @@ export const destinations: Destination[] = [
     county: 'Trans Nzoia County',
     region: 'Rift Valley',
     summary: 'An agricultural town in Trans Nzoia County near Mt. Elgon.',
+    image: '/images/hero-coach.png',
   },
   // COASTAL REGION
   {
@@ -291,6 +331,7 @@ export const destinations: Destination[] = [
     county: 'Mombasa County',
     region: 'Coastal',
     summary: "Kenya's second-largest city and a major coastal port.",
+    image: '/images/hero-coach.png',
   },
   {
     id: 'malindi',
@@ -298,6 +339,7 @@ export const destinations: Destination[] = [
     county: 'Kilifi County',
     region: 'Coastal',
     summary: 'A historic coastal town known for its beaches and marine parks.',
+    image: '/images/hero-coach.png',
   },
   // INTERNATIONAL
   {
@@ -306,6 +348,7 @@ export const destinations: Destination[] = [
     county: 'Arusha Region',
     region: 'International',
     summary: 'A major city in northern Tanzania, gateway to safaris.',
+    image: '/images/hero-coach.png',
   },
   {
     id: 'kampala',
@@ -313,6 +356,7 @@ export const destinations: Destination[] = [
     county: 'Central Region',
     region: 'International',
     summary: 'The capital city of Uganda.',
+    image: '/images/hero-coach.png',
   },
 ]
 

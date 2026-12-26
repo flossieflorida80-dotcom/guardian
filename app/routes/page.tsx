@@ -83,7 +83,7 @@ export default function RoutesPage() {
           The Guardian Coach does not publish passenger fares or full timetables online. Figures marked “indicative”
           come from public listings and are confirmed by our team when we contact you about your booking. All times are
           East Africa Time (EAT). Return services from Kisumu, Kisii and Busia are available on request — please call{' '}
-          <a href="tel:+254111056560" className="font-medium text-primary underline">0111 056 560</a>.
+          <a href="tel:+254735242920" className="font-medium text-primary underline">0735 242 920</a>.
         </p>
       </div>
     </>

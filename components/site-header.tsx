@@ -1,6 +1,6 @@
 'use client'
 
-import { Bus, Menu, Phone, X } from 'lucide-react'
+import { Bus, Menu, Phone, X, MessageCircle } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useState } from 'react'
@@ -57,6 +57,18 @@ export function SiteHeader() {
             <Phone className="size-4" aria-hidden="true" />
             {company.bookingLine.display}
           </a>
+          {company.whatsapp && (
+            <a
+              href={`https://wa.me/${company.whatsapp}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 text-sm font-medium text-primary-foreground/90 hover:text-primary-foreground"
+              aria-label="Contact via WhatsApp"
+            >
+              <MessageCircle className="size-4" aria-hidden="true" />
+              WhatsApp
+            </a>
+          )}
           <Link href="/book" className={linkButton('accent', 'py-2')}>
             Book a seat
           </Link>
@@ -95,6 +107,18 @@ export function SiteHeader() {
               <Phone className="size-4" aria-hidden="true" />
               Call {company.bookingLine.display}
             </a>
+            {company.whatsapp && (
+              <a
+                href={`https://wa.me/${company.whatsapp}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setOpen(false)}
+                className={linkButton('ghostLight')}
+              >
+                <MessageCircle className="size-4" aria-hidden="true" />
+                WhatsApp
+              </a>
+            )}
           </div>
         </nav>
       )}
