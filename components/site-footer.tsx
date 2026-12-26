@@ -1,31 +1,16 @@
 import { Mail, MapPin, Phone, MessageCircle } from 'lucide-react'
 import Link from 'next/link'
 import { company } from '@/data/company'
-import { getDestinationName } from '@/data/destinations'
-import { routes } from '@/data/routes'
 
 export function SiteFooter() {
   return (
     <footer className="bg-ink text-ink-foreground">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 md:grid-cols-4">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 md:grid-cols-3">
         <div className="flex flex-col gap-3 md:col-span-1">
           <p className="font-heading text-lg font-bold">{company.name}</p>
           <p className="text-sm leading-relaxed text-ink-foreground/70">
             {company.slogan}. Daily coach services across Nairobi, Nyanza and Western Kenya.
           </p>
-        </div>
-
-        <div className="flex flex-col gap-3">
-          <h2 className="text-sm font-semibold uppercase tracking-wider text-accent">Routes</h2>
-          <ul className="flex flex-col gap-2 text-sm">
-            {routes.map((r) => (
-              <li key={r.id}>
-                <Link href={`/routes/${r.slug}`} className="text-ink-foreground/80 hover:text-ink-foreground">
-                  {getDestinationName(r.originId)} to {getDestinationName(r.destinationId)}
-                </Link>
-              </li>
-            ))}
-          </ul>
         </div>
 
         <div className="flex flex-col gap-3">
