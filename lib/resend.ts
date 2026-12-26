@@ -15,8 +15,8 @@ function getConfig() {
 }
 
 export type SendResult =
-  | { ok: true; customerNotified: boolean }
-  | { ok: false; reason: 'not_configured' | 'send_failed' }
+  | { ok: true; businessSent: boolean; customerSent: boolean; customerEmail: string }
+  | { ok: false; reason: 'not_configured' | 'business_failed' }
 
 export async function sendBookingEmails(
   booking: ConfirmedBooking,
@@ -24,28 +24,33 @@ export async function sendBookingEmails(
 ): Promise<SendResult> {
   const config = getConfig()
   if (!config) {
-    console.error('[booking] Resend is not configured — missing RESEND_API_KEY, RESEND_FROM_EMAIL or BOOKING_RECEIVER_EMAIL')
+    console.error('[booking] Resend is not configured — missing RESEND_API_KEY, BOOKING_SENDER_EMAIL or BOOKING_RECEIVER_EMAIL')
     return { ok: false, reason: 'not_configured' }
   }
   const { resend, from, to } = config
 
+  // Send business notification email
   const op = operatorEmail(booking)
   const operatorResult = await resend.emails.send(
     { from, to, replyTo: booking.email, subject: op.subject, html: op.html, text: op.text },
     { idempotencyKey: `operator-${idempotencyKey}` },
   )
   if (operatorResult.error) {
-    console.error('[booking] Operator email failed:', operatorResult.error.name, operatorResult.error.message)
-    return { ok: false, reason: 'send_failed' }
+    console.error('[booking] Business email failed:', operatorResult.error.name, operatorResult.error.message)
+    return { ok: false, reason: 'business_failed' }
   }
+  console.log('[booking] Business email sent successfully to:', to)
 
+  // Send customer confirmation email
   const cust = customerEmail(booking)
   const customerResult = await resend.emails.send(
     { from, to: booking.email, replyTo: to, subject: cust.subject, html: cust.html, text: cust.text },
     { idempotencyKey: `customer-${idempotencyKey}` },
   )
   if (customerResult.error) {
-    console.warn('[booking] Customer acknowledgement failed:', customerResult.error.name, customerResult.error.message)
+    console.error('[booking] Customer email failed:', customerResult.error.name, customerResult.error.message, 'recipient:', booking.email)
+    return { ok: true, businessSent: true, customerSent: false, customerEmail: booking.email }
   }
-  return { ok: true, customerNotified: !customerResult.error }
+  console.log('[booking] Customer email sent successfully to:', booking.email)
+  return { ok: true, businessSent: true, customerSent: true, customerEmail: booking.email }
 }

@@ -17,21 +17,20 @@ function rows(b: ConfirmedBooking): [string, string][] {
   const fareNote = b.fareStatus === 'official' ? '' : ' (indicative — confirm with customer)'
   return [
     ['Booking reference', b.reference],
-    ['Full name', b.fullName],
+    ['Customer Name', b.fullName],
     ['Phone number', formatKenyanPhone(b.phone)],
     ['Email', b.email],
     ['M-Pesa number', formatKenyanPhone(b.mpesaPhone)],
-    ['Route', `${b.origin} → ${b.destination}`],
-    ['Travel date', formatTravelDate(b.travelDate)],
-    ['Departure time', formatTime(b.departureTime)],
-    ['Arrival time', formatTime(b.arrivalTime)],
-    ['Passengers', String(b.passengers)],
-    ['Preferred seats', b.seats.join(', ')],
-    ['Fare per passenger', formatKes(b.farePerPassenger) + fareNote],
-    ['Total amount', formatKes(b.totalKes) + fareNote],
-    ['Payment method', 'M-Pesa'],
-    ['Payment status', b.paymentStatus],
-    ['Submitted', `${b.submittedDate}, ${b.submittedTime}`],
+    ['Travelling From', b.origin],
+    ['Travelling To', b.destination],
+    ['Travel Date', formatTravelDate(b.travelDate)],
+    ['Departure Time', formatTime(b.departureTime)],
+    ['Bus Class', 'Luxury Coach'],
+    ['Seat Number(s)', b.seats.join(', ')],
+    ['Number of Passengers', String(b.passengers)],
+    ['Fare Per Passenger', formatKes(b.farePerPassenger) + fareNote],
+    ['Total Amount', formatKes(b.totalKes) + fareNote],
+    ['Payment Status', b.paymentStatus],
   ]
 }
 
@@ -73,41 +72,48 @@ export function operatorEmail(b: ConfirmedBooking) {
 }
 
 export function customerEmail(b: ConfirmedBooking) {
-  const subject = `Guardian Coach – Booking Received – ${b.reference}`
+  const subject = `Guardian Coach – Booking Received Successfully – ${b.reference}`
   const phones = company.phones.map((p) => p.display).join(' / ')
-  const intro = `Dear ${escapeHtml(b.fullName.split(' ')[0])}, thank you for choosing The Guardian Coach. We have successfully received your bus booking request.`
+  const intro = `Dear ${escapeHtml(b.fullName)}, thank you for choosing The Guardian Coach. We are pleased to confirm that we have successfully received your booking application.`
   const paymentNotice = `
 <div style="margin:16px 0;padding:12px;background:#fff3cd;border:1px solid #ffc107;border-radius:8px">
 <p style="margin:0 0 8px;font-size:14px;font-weight:700;color:#856404">IMPORTANT PAYMENT INFORMATION</p>
-<p style="margin:0;font-size:13px;line-height:1.5;color:#856404">Your booking will only be approved after payment has been successfully completed and verified. Our support team will send you the applicable payment instructions, or you may receive a payment prompt on your registered phone number where available. Please complete the payment to secure your booking.</p>
+<p style="margin:0;font-size:13px;line-height:1.5;color:#856404">Your booking will only be approved after full payment has been successfully completed and verified by The Guardian Coach. Our support team will send you the applicable payment instructions, or you may receive a payment prompt on your registered phone number where available. Please complete payment to secure your booking.</p>
 </div>`
   const html = shell(
-    'Booking Received',
+    'BOOKING RECEIVED SUCCESSFULLY!',
     intro,
-    `<table style="width:100%;border-collapse:collapse">${table(b)}</table>
+    `<h2 style="margin:20px 0 10px;font-size:18px;color:#0e1b2c">YOUR BOOKING DETAILS</h2>
+<table style="width:100%;border-collapse:collapse;margin-bottom:20px">${table(b)}</table>
 ${paymentNotice}
-<p style="margin:16px 0 0;font-size:13px;line-height:1.5;color:#4a5668">Your ticket is attached or available through the booking download link. Please remember that it is only applicable for travel after full payment has been confirmed.</p>
-<p style="margin:16px 0 0;font-size:13px;line-height:1.5;color:#4a5668">Questions? Call ${escapeHtml(phones)} or reply to ${escapeHtml(company.email)}. Quote your reference ${escapeHtml(b.reference)}.</p>
-<p style="margin:8px 0 0;font-size:13px;line-height:1.5;color:#4a5668">Thank you for travelling with The Guardian Coach.</p>
+<h2 style="margin:20px 0 10px;font-size:18px;color:#0e1b2c">YOUR TICKET</h2>
+<p style="margin:0 0 10px;font-size:13px;line-height:1.5;color:#4a5668">Your booking ticket is available for download. Please remember that the ticket is only applicable for travel after full payment has been completed and verified.</p>
+<p style="margin:0 0 16px;font-size:13px;line-height:1.5;color:#4a5668">THIS TICKET IS ONLY APPLICABLE AFTER FULL PAYMENT HAS BEEN COMPLETED AND VERIFIED.</p>
+<p style="margin:16px 0 0;font-size:13px;line-height:1.5;color:#4a5668">For assistance, contact our customer service team: ${escapeHtml(phones)}</p>
+<p style="margin:8px 0 0;font-size:13px;line-height:1.5;color:#4a5668">Thank you for choosing The Guardian Coach.</p>
 <p style="margin:8px 0 0;font-size:13px;line-height:1.5;color:#4a5668">Kind regards,<br>The Guardian Coach Customer Support Team.</p>`,
   )
   const text = [
-    `Guardian Coach – Booking Received – ${b.reference}`,
+    `Guardian Coach – Booking Received Successfully – ${b.reference}`,
     '',
     intro,
     '',
-    'IMPORTANT PAYMENT INFORMATION',
-    'Your booking will only be approved after payment has been successfully completed and verified.',
-    'Our support team will send you the applicable payment instructions, or you may receive a payment prompt on your registered phone number where available.',
-    'Please complete the payment to secure your booking.',
-    '',
+    'YOUR BOOKING DETAILS',
     ...rows(b).map(([k, v]) => `${k}: ${v}`),
     '',
-    'Your ticket is attached or available through the booking download link. Please remember that it is only applicable for travel after full payment has been confirmed.',
+    'IMPORTANT PAYMENT INFORMATION',
+    'Your booking will only be approved after full payment has been successfully completed and verified by The Guardian Coach.',
+    'Our support team will send you the applicable payment instructions, or you may receive a payment prompt on your registered phone number where available.',
+    'Please complete payment to secure your booking.',
     '',
-    `Questions? Call ${phones} or email ${company.email}.`,
+    'YOUR TICKET',
+    'Your booking ticket is available for download.',
+    'Please remember that the ticket is only applicable for travel after full payment has been completed and verified.',
+    'THIS TICKET IS ONLY APPLICABLE AFTER FULL PAYMENT HAS BEEN COMPLETED AND VERIFIED.',
     '',
-    'Thank you for travelling with The Guardian Coach.',
+    `For assistance, contact our customer service team: ${phones}`,
+    '',
+    'Thank you for choosing The Guardian Coach.',
     'Kind regards,',
     'The Guardian Coach Customer Support Team.',
   ].join('\n')

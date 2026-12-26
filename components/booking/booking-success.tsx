@@ -6,7 +6,17 @@ import { formatKenyanPhone } from '@/lib/phone-validation'
 import { formatKes } from '@/lib/pricing'
 import type { ConfirmedBooking } from '@/lib/validation'
 
-export function BookingSuccess({ booking, customerNotified }: { booking: ConfirmedBooking; customerNotified: boolean }) {
+export function BookingSuccess({ 
+  booking, 
+  customerEmailSent,
+  customerEmailAddress,
+  businessEmailSent 
+}: { 
+  booking: ConfirmedBooking
+  customerEmailSent: boolean
+  customerEmailAddress: string
+  businessEmailSent: boolean
+}) {
   const rows: [string, string][] = [
     ['Route', `${booking.origin} → ${booking.destination}`],
     ['Travel date', formatTravelDate(booking.travelDate)],
@@ -55,10 +65,19 @@ export function BookingSuccess({ booking, customerNotified }: { booking: Confirm
     <section aria-labelledby="success-h" role="status" className="mx-auto flex max-w-xl flex-col gap-6 rounded-2xl border bg-card p-6 md:p-8">
       <div className="flex flex-col items-center gap-3 text-center">
         <CheckCircle2 className="size-12 text-success" aria-hidden="true" />
-        <h2 id="success-h" className="text-2xl font-bold">Booking Submitted Successfully!</h2>
+        <h2 id="success-h" className="text-2xl font-bold">BOOKING RECEIVED SUCCESSFULLY!</h2>
         <p className="text-sm text-muted-foreground">Your booking reference</p>
         <p className="rounded-lg bg-secondary px-4 py-2 font-heading text-2xl font-extrabold tracking-wider">{booking.reference}</p>
         <span className="rounded-full bg-accent px-3 py-1 text-xs font-bold text-accent-foreground">PAYMENT STATUS: PENDING PAYMENT</span>
+      </div>
+
+      <div className={`rounded-lg p-4 ${customerEmailSent ? 'bg-green-50 border-green-200' : 'bg-amber-50 border-amber-200'}`}>
+        <p className={`text-sm font-medium ${customerEmailSent ? 'text-green-900' : 'text-amber-900'}`}>
+          {customerEmailSent 
+            ? `Your booking confirmation has been sent to ${customerEmailAddress}. Please check your inbox and spam/junk folder.`
+            : `Your booking confirmation will be sent to ${customerEmailAddress}. Please check your inbox and spam/junk folder shortly.`
+          }
+        </p>
       </div>
 
       <div className="rounded-lg bg-amber-50 border border-amber-200 p-4">
@@ -82,18 +101,14 @@ export function BookingSuccess({ booking, customerNotified }: { booking: Confirm
         className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 font-semibold text-primary-foreground hover:bg-primary/90"
       >
         <Download className="size-4" aria-hidden="true" />
-        Download Ticket
+        DOWNLOAD YOUR TICKET (PDF)
       </button>
 
       <div className="flex flex-col gap-2 text-sm leading-relaxed">
         <p>
-          Our team will confirm your booking and send an M-Pesa prompt to {formatKenyanPhone(booking.mpesaPhone)}. Your
-          seat is secured once payment is received. We will never ask for your PIN.
+          Thank you for choosing The Guardian Coach. Your booking has been received successfully. Our support team will send you the applicable payment instructions, or you will receive a payment prompt on your registered phone number where available. Your seat is secured once payment is received. We will never ask for your PIN.
         </p>
         <p className="text-muted-foreground">
-          {customerNotified
-            ? `A copy has been emailed to ${booking.email}.`
-            : 'Please note your reference — we could not send a confirmation email.'}{' '}
           Questions? Call{' '}
           <a href={`tel:${company.bookingLine.tel}`} className="font-medium text-primary underline">{company.bookingLine.display}</a>.
         </p>

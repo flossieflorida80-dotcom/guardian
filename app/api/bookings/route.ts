@@ -101,9 +101,16 @@ export async function POST(request: Request) {
   }
 
   // Send emails in background - don't block booking success
-  sendBookingEmails(booking, data.idempotencyKey).catch((error) => {
-    console.error('[booking] Email delivery failed (booking still accepted):', error)
-  })
+  const emailResult = await sendBookingEmails(booking, data.idempotencyKey)
+  if (!emailResult.ok) {
+    console.error('[booking] Email delivery failed but booking accepted:', emailResult.reason)
+  }
 
-  return NextResponse.json({ ok: true, booking, customerNotified: true })
+  return NextResponse.json({ 
+    ok: true, 
+    booking, 
+    businessEmailSent: emailResult.ok ? emailResult.businessSent : false,
+    customerEmailSent: emailResult.ok ? emailResult.customerSent : false,
+    customerEmailAddress: emailResult.ok ? emailResult.customerEmail : booking.email,
+  })
 }

@@ -49,7 +49,12 @@ export function BookingFlow({
   const [errors, setErrors] = useState<Errors>({})
   const [formError, setFormError] = useState<string | null>(null)
   const [submitting, setSubmitting] = useState(false)
-  const [result, setResult] = useState<{ booking: ConfirmedBooking; customerNotified: boolean } | null>(null)
+  const [result, setResult] = useState<{ 
+    booking: ConfirmedBooking
+    businessEmailSent: boolean
+    customerEmailSent: boolean
+    customerEmailAddress: string
+  } | null>(null)
   const [startedAt] = useState(() => Date.now())
   const idempotencyKey = useRef<string | null>(null)
   const honeypot = useRef<HTMLInputElement>(null)
@@ -148,7 +153,12 @@ export function BookingFlow({
         setFormError(json?.message ?? 'We could not submit your booking. Please try again.')
         return
       }
-      setResult({ booking: json.booking, customerNotified: Boolean(json.customerNotified) })
+      setResult({ 
+        booking: json.booking, 
+        businessEmailSent: Boolean(json.businessEmailSent),
+        customerEmailSent: Boolean(json.customerEmailSent),
+        customerEmailAddress: json.customerEmailAddress || json.booking.email,
+      })
       window.scrollTo({ top: 0, behavior: 'smooth' })
     } catch {
       setFormError(`Network error — nothing has been charged. Please try again or call ${company.bookingLine.display}.`)
