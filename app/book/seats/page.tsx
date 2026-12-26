@@ -1,5 +1,5 @@
-import type { Metadata } from 'next'
-import { redirect } from 'next/navigation'
+'use client'
+
 import { BookingProgress } from '@/components/booking/booking-progress'
 import { PageHeader } from '@/components/page-header'
 import { SeatSelection } from '@/components/booking/seat-selection'
@@ -8,49 +8,57 @@ import { getDestinationName } from '@/data/destinations'
 import { findRoute } from '@/data/routes'
 import { getSchedule } from '@/data/schedules'
 import { isBookableDate } from '@/lib/date-utils'
-import { formatKes, quoteForRoute } from '@/lib/pricing'
+import { useRouter, useSearchParams } from 'next/navigation'
+import { Suspense } from 'react'
 
-export const metadata: Metadata = {
-  title: 'Select Seats - Guardian Coach',
-  description: 'Choose your preferred seats on the bus.',
-}
-
-function pick(v: string | string[] | undefined) {
-  return Array.isArray(v) ? v[0] : v
-}
-
-export default async function SeatsPage({
-  searchParams,
-}: {
-  searchParams: Promise<Record<string, string | string[] | undefined>>
-}) {
-  const sp = await searchParams
-  const from = pick(sp.from)
-  const to = pick(sp.to)
-  const date = pick(sp.date)
-  const passengers = pick(sp.passengers)
-  const scheduleId = pick(sp.scheduleId)
+function SeatsContent() {
+  const router = useRouter()
+  const searchParams = useSearchParams()
+  const from = searchParams.get('from')
+  const to = searchParams.get('to')
+  const date = searchParams.get('date')
+  const passengers = searchParams.get('passengers')
+  const scheduleId = searchParams.get('scheduleId')
 
   // Validate required params
   if (!from || !to || !date || !passengers || !scheduleId) {
-    redirect('/book')
+    router.push('/book')
+    return null
   }
 
   if (!isBookableDate(date)) {
-    redirect('/book')
+    router.push('/book')
+    return null
   }
 
   const route = findRoute(from, to)
   if (!route) {
-    redirect('/book')
+    router.push('/book')
+    return null
   }
 
   const schedule = getSchedule(scheduleId)
   if (!schedule || schedule.routeId !== route.id) {
-    redirect('/book')
+    router.push('/book')
+    return null
   }
 
-  const quote = quoteForRoute(route.id, Number(passengers))
+  const handleSeatsSelected = (seats: string[]) => {
+    const params = new URLSearchParams({
+      from,
+      to,
+      date,
+      passengers,
+      scheduleId,
+      seats: seats.join(','),
+    })
+    router.push(`/book/passenger?${params.toString()}`)
+  }
+
+  const handleBack = () => {
+    const params = new URLSearchParams({ from, to, date, passengers })
+    router.push(`/book/departure?${params.toString()}`)
+  }
 
   return (
     <>
@@ -78,25 +86,12 @@ export default async function SeatsPage({
         <SeatSelection
           scheduleId={scheduleId}
           passengers={Number(passengers)}
-          onSeatsSelected={(seats) => {
-            const params = new URLSearchParams({
-              from,
-              to,
-              date,
-              passengers,
-              scheduleId,
-              seats: seats.join(','),
-            })
-            redirect(`/book/passenger?${params.toString()}`)
-          }}
+          onSeatsSelected={handleSeatsSelected}
         />
 
         <div className="mt-6">
           <button
-            onClick={() => {
-              const params = new URLSearchParams({ from, to, date, passengers })
-              redirect(`/book/departure?${params.toString()}`)
-            }}
+            onClick={handleBack}
             className="text-sm font-medium text-muted-foreground hover:text-foreground"
           >
             ← Back to departure selection
@@ -104,5 +99,13 @@ export default async function SeatsPage({
         </div>
       </div>
     </>
+  )
+}
+
+export default function SeatsPage() {
+  return (
+    <Suspense fallback={<div className="mx-auto max-w-6xl px-4 py-10">Loading...</div>}>
+      <SeatsContent />
+    </Suspense>
   )
 }
