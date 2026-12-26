@@ -1,0 +1,6 @@
+# Copy this file to .env.local and use it for local development
+# DO NOT commit .env.local to version control
+
+RESEND_API_KEY=your_resend_api_key_here
+RESEND_FROM_EMAIL=theguardianbus@gmail.com
+BOOKING_RECEIVER_EMAIL=theguardianbus@gmail.com

@@ -105,7 +105,7 @@ export async function POST(request: Request) {
     if (!result.ok) {
       return fail(
         503,
-        'We could not submit your booking right now. Nothing has been charged. Please try again, or call 0111 056 560 to book.',
+        'We could not submit your booking right now. Nothing has been charged. Please try again, or call 0735 242 920 to book.',
         { retryable: true },
       )
     }
@@ -114,7 +114,7 @@ export async function POST(request: Request) {
     console.error('[booking] Unexpected send error:', error instanceof Error ? error.message : 'unknown')
     return fail(
       503,
-      'We could not submit your booking right now. Nothing has been charged. Please try again, or call 0111 056 560 to book.',
+      'We could not submit your booking right now. Nothing has been charged. Please try again, or call 0735 242 920 to book.',
       { retryable: true },
     )
   }

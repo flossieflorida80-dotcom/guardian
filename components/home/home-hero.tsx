@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import { Phone } from 'lucide-react'
 import { TripSearch } from '@/components/trip-search'
 import { company } from '@/data/company'
 
@@ -45,6 +46,14 @@ export function HomeHero() {
             </li>
           ))}
         </ul>
+
+        <a
+          href={`tel:${company.bookingLine.tel}`}
+          className="inline-flex items-center gap-2 self-start rounded-lg bg-accent px-6 py-3 font-semibold text-accent-foreground hover:bg-accent/90"
+        >
+          <Phone className="size-5" aria-hidden="true" />
+          Call {company.bookingLine.display}
+        </a>
       </div>
     </section>
   )

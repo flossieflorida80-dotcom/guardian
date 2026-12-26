@@ -3,7 +3,7 @@ export const company = {
   shortName: 'Guardian Coach',
   slogan: 'The Best Ahead of the Rest',
   headOffice: 'Railways, Nairobi',
-  email: 'info@theguardiancoach.com',
+  email: 'theguardianbus@gmail.com',
   phones: [
     { display: '0735 242 920', tel: '+254735242920' },
   ],
