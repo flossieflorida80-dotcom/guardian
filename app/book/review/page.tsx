@@ -31,6 +31,7 @@ function ReviewContent() {
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [acceptTerms, setAcceptTerms] = useState(false)
+  const [startedAt] = useState(() => Date.now())
 
   const route = from && to ? findRoute(from, to) : null
   const schedule = scheduleId ? getSchedule(scheduleId) : null
@@ -77,7 +78,7 @@ function ReviewContent() {
           mpesaPhone,
           travelDate: date,
           idempotencyKey: generateUUID(),
-          startedAt: Date.now(),
+          startedAt,
           honeypot: '',
           acceptTerms: true,
         }),
@@ -95,6 +96,23 @@ function ReviewContent() {
         businessEmailSent: String(json.businessEmailSent),
         customerEmailSent: String(json.customerEmailSent),
         customerEmailAddress: json.customerEmailAddress || email,
+        fullName: json.booking.fullName,
+        phone: json.booking.phone,
+        email: json.booking.email,
+        mpesaPhone: json.booking.mpesaPhone,
+        origin: json.booking.origin,
+        destination: json.booking.destination,
+        travelDate: json.booking.travelDate,
+        departureTime: json.booking.departureTime || '',
+        arrivalTime: json.booking.arrivalTime || '',
+        passengers: String(json.booking.passengers),
+        seats: json.booking.seats.join(','),
+        farePerPassenger: String(json.booking.farePerPassenger),
+        totalKes: String(json.booking.totalKes),
+        paymentStatus: json.booking.paymentStatus,
+        fareStatus: json.booking.fareStatus,
+        submittedDate: json.booking.submittedDate,
+        submittedTime: json.booking.submittedTime,
       })
       router.push(`/book/confirmation?${params.toString()}`)
     } catch {

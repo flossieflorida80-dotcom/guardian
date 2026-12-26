@@ -16,7 +16,7 @@ function getConfig() {
 
 export type SendResult =
   | { ok: true; businessSent: boolean; customerSent: boolean; customerEmail: string }
-  | { ok: false; reason: 'not_configured' | 'business_failed' }
+  | { ok: false; reason: 'not_configured' }
 
 export async function sendBookingEmails(
   booking: ConfirmedBooking,
@@ -29,6 +29,9 @@ export async function sendBookingEmails(
   }
   const { resend, from, to } = config
 
+  let businessSent = false
+  let customerSent = false
+
   // Send business notification email
   const op = operatorEmail(booking)
   const operatorResult = await resend.emails.send(
@@ -36,10 +39,11 @@ export async function sendBookingEmails(
     { idempotencyKey: `operator-${idempotencyKey}` },
   )
   if (operatorResult.error) {
-    console.error('[booking] Business email failed:', operatorResult.error.name, operatorResult.error.message)
-    return { ok: false, reason: 'business_failed' }
+    console.error('[booking] Business email failed:', operatorResult.error.name, operatorResult.error.message, 'recipient:', to)
+  } else {
+    businessSent = true
+    console.log('[booking] Business email sent successfully to:', to)
   }
-  console.log('[booking] Business email sent successfully to:', to)
 
   // Send customer confirmation email
   const cust = customerEmail(booking)
@@ -49,8 +53,10 @@ export async function sendBookingEmails(
   )
   if (customerResult.error) {
     console.error('[booking] Customer email failed:', customerResult.error.name, customerResult.error.message, 'recipient:', booking.email)
-    return { ok: true, businessSent: true, customerSent: false, customerEmail: booking.email }
+  } else {
+    customerSent = true
+    console.log('[booking] Customer email sent successfully to:', booking.email)
   }
-  console.log('[booking] Customer email sent successfully to:', booking.email)
-  return { ok: true, businessSent: true, customerSent: true, customerEmail: booking.email }
+
+  return { ok: true, businessSent, customerSent, customerEmail: booking.email }
 }

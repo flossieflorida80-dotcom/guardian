@@ -14,26 +14,26 @@ function ConfirmationContent() {
   const customerEmailSent = searchParams.get('customerEmailSent') === 'true'
   const customerEmailAddress = searchParams.get('customerEmailAddress') || ''
 
-  // Mock booking object for display - in production, this would be fetched from server
-  const mockBooking: ConfirmedBooking = {
+  // Use actual booking data from query parameters
+  const booking: ConfirmedBooking = {
     reference: reference || 'GUA-XXXXX',
-    fullName: 'Customer Name',
-    phone: '07XXXXXXXXX',
-    email: customerEmailAddress,
-    mpesaPhone: '07XXXXXXXXX',
-    origin: 'Nairobi',
-    destination: 'Kisumu',
-    travelDate: new Date().toISOString().split('T')[0],
-    departureTime: '07:00',
-    arrivalTime: '13:00',
-    passengers: 1,
-    seats: ['1A'],
-    farePerPassenger: 1600,
-    totalKes: 1600,
-    paymentStatus: 'PENDING PAYMENT',
-    fareStatus: 'official',
-    submittedDate: new Date().toLocaleDateString('en-KE'),
-    submittedTime: '7:00 am',
+    fullName: searchParams.get('fullName') || 'Customer Name',
+    phone: searchParams.get('phone') || '07XXXXXXXXX',
+    email: searchParams.get('email') || customerEmailAddress,
+    mpesaPhone: searchParams.get('mpesaPhone') || '07XXXXXXXXX',
+    origin: searchParams.get('origin') || 'Nairobi',
+    destination: searchParams.get('destination') || 'Kisumu',
+    travelDate: searchParams.get('travelDate') || new Date().toISOString().split('T')[0],
+    departureTime: searchParams.get('departureTime'),
+    arrivalTime: searchParams.get('arrivalTime'),
+    passengers: Number(searchParams.get('passengers')) || 1,
+    seats: searchParams.get('seats')?.split(',') || ['1A'],
+    farePerPassenger: Number(searchParams.get('farePerPassenger')) || 0,
+    totalKes: Number(searchParams.get('totalKes')) || 0,
+    paymentStatus: (searchParams.get('paymentStatus') as 'PENDING PAYMENT') || 'PENDING PAYMENT',
+    fareStatus: searchParams.get('fareStatus') || 'official',
+    submittedDate: searchParams.get('submittedDate') || new Date().toLocaleDateString('en-KE'),
+    submittedTime: searchParams.get('submittedTime') || '7:00 am',
   }
 
   return (
@@ -42,7 +42,7 @@ function ConfirmationContent() {
       <BookingProgress currentStep={6} />
       <div className="mx-auto max-w-6xl px-4 py-10">
         <BookingSuccess
-          booking={mockBooking}
+          booking={booking}
           businessEmailSent={businessEmailSent}
           customerEmailSent={customerEmailSent}
           customerEmailAddress={customerEmailAddress}

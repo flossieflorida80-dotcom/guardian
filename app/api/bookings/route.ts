@@ -13,7 +13,7 @@ import { bookingRequestSchema, cleanText, type ConfirmedBooking } from '@/lib/va
 
 export const runtime = 'nodejs'
 
-const MIN_FILL_MS = 3000
+const MIN_FILL_MS = 1000
 const MAX_BODY_BYTES = 8 * 1024
 
 function fail(status: number, message: string, extra: Record<string, unknown> = {}) {
@@ -44,6 +44,7 @@ export async function POST(request: Request) {
 
   const parsed = bookingRequestSchema.safeParse(json)
   if (!parsed.success) {
+    console.error('[booking] Validation failed:', JSON.stringify(parsed.error.issues))
     return fail(422, 'Some booking details are missing or invalid. Please review and try again.')
   }
   const data = parsed.data
@@ -100,15 +101,17 @@ export async function POST(request: Request) {
     submittedTime: submitted.time,
   }
 
-  // Send emails in background - don't block booking success
+  // Send emails - don't block booking success on email failure
   const emailResult = await sendBookingEmails(booking, data.idempotencyKey)
   if (!emailResult.ok) {
     console.error('[booking] Email delivery failed but booking accepted:', emailResult.reason)
+  } else {
+    console.log('[booking] Email delivery results - Business:', emailResult.businessSent, 'Customer:', emailResult.customerSent)
   }
 
-  return NextResponse.json({ 
-    ok: true, 
-    booking, 
+  return NextResponse.json({
+    ok: true,
+    booking,
     businessEmailSent: emailResult.ok ? emailResult.businessSent : false,
     customerEmailSent: emailResult.ok ? emailResult.customerSent : false,
     customerEmailAddress: emailResult.ok ? emailResult.customerEmail : booking.email,
