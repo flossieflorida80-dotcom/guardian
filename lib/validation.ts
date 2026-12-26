@@ -54,7 +54,7 @@ export interface ConfirmedBooking {
   farePerPassenger: number | null
   totalKes: number | null
   fareStatus: string
-  paymentStatus: 'PENDING'
+  paymentStatus: 'PENDING PAYMENT'
   submittedDate: string
   submittedTime: string
 }

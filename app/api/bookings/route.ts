@@ -95,7 +95,7 @@ export async function POST(request: Request) {
     farePerPassenger: quote.perPassenger,
     totalKes: quote.total,
     fareStatus: quote.status,
-    paymentStatus: 'PENDING',
+    paymentStatus: 'PENDING PAYMENT',
     submittedDate: submitted.date,
     submittedTime: submitted.time,
   }

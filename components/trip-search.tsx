@@ -65,7 +65,7 @@ export function TripSearch({
     if (!date || date < today) return setError('Choose a travel date from today onwards.')
     setError(null)
     const params = new URLSearchParams({ from, to, date, passengers: String(passengers) })
-    router.push(`/book?${params.toString()}`)
+    router.push(`/book/departure?${params.toString()}`)
   }
 
   return (
