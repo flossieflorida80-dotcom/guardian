@@ -630,6 +630,139 @@ const UNCONFIRMED_ROUTES: BusRoute[] = [
 ]
 
 /**
+ * Non-Nairobi routes (indicative - to be confirmed by operator)
+ * These support direct journeys between towns without Nairobi
+ */
+const NON_NAIROBI_ROUTES: BusRoute[] = [
+  {
+    id: 'EDL-KSM',
+    slug: 'eldoret-to-kisumu',
+    originId: 'eldoret',
+    destinationId: 'kisumu',
+    region: 'Rift Valley',
+    intermediateStops: null,
+    operatingDays: 'Daily',
+    operatingDaysStatus: 'indicative',
+    status: 'active',
+    routeStatus: 'indicative',
+    routeSource: 'Indicative — contact to confirm timetable and fare',
+    reverseServiceConfirmed: false,
+  },
+  {
+    id: 'KSM-EDL',
+    slug: 'kisumu-to-eldoret',
+    originId: 'kisumu',
+    destinationId: 'eldoret',
+    region: 'Nyanza',
+    intermediateStops: null,
+    operatingDays: 'Daily',
+    operatingDaysStatus: 'indicative',
+    status: 'active',
+    routeStatus: 'indicative',
+    routeSource: 'Indicative — contact to confirm timetable and fare',
+    reverseServiceConfirmed: false,
+  },
+  {
+    id: 'EDL-KGM',
+    slug: 'eldoret-to-kakamega',
+    originId: 'eldoret',
+    destinationId: 'kakamega',
+    region: 'Rift Valley',
+    intermediateStops: null,
+    operatingDays: 'Daily',
+    operatingDaysStatus: 'indicative',
+    status: 'active',
+    routeStatus: 'indicative',
+    routeSource: 'Indicative — contact to confirm timetable and fare',
+    reverseServiceConfirmed: false,
+  },
+  {
+    id: 'NKR-KSM',
+    slug: 'nakuru-to-kisumu',
+    originId: 'nakuru',
+    destinationId: 'kisumu',
+    region: 'Rift Valley',
+    intermediateStops: null,
+    operatingDays: 'Daily',
+    operatingDaysStatus: 'indicative',
+    status: 'active',
+    routeStatus: 'indicative',
+    routeSource: 'Indicative — contact to confirm timetable and fare',
+    reverseServiceConfirmed: false,
+  },
+  {
+    id: 'KSM-KGM',
+    slug: 'kisumu-to-kakamega',
+    originId: 'kisumu',
+    destinationId: 'kakamega',
+    region: 'Nyanza',
+    intermediateStops: null,
+    operatingDays: 'Daily',
+    operatingDaysStatus: 'indicative',
+    status: 'active',
+    routeStatus: 'indicative',
+    routeSource: 'Indicative — contact to confirm timetable and fare',
+    reverseServiceConfirmed: false,
+  },
+  {
+    id: 'KGM-BGM',
+    slug: 'kakamega-to-bungoma',
+    originId: 'kakamega',
+    destinationId: 'bungoma',
+    region: 'Western',
+    intermediateStops: null,
+    operatingDays: 'Daily',
+    operatingDaysStatus: 'indicative',
+    status: 'active',
+    routeStatus: 'indicative',
+    routeSource: 'Indicative — contact to confirm timetable and fare',
+    reverseServiceConfirmed: false,
+  },
+  {
+    id: 'KRC-KSI',
+    slug: 'kericho-to-kisii',
+    originId: 'kericho',
+    destinationId: 'kisii',
+    region: 'Rift Valley',
+    intermediateStops: null,
+    operatingDays: 'Daily',
+    operatingDaysStatus: 'indicative',
+    status: 'active',
+    routeStatus: 'indicative',
+    routeSource: 'Indicative — contact to confirm timetable and fare',
+    reverseServiceConfirmed: false,
+  },
+  {
+    id: 'KSI-HBY',
+    slug: 'kisii-to-homa-bay',
+    originId: 'kisii',
+    destinationId: 'homa-bay',
+    region: 'Nyanza',
+    intermediateStops: null,
+    operatingDays: 'Daily',
+    operatingDaysStatus: 'indicative',
+    status: 'active',
+    routeStatus: 'indicative',
+    routeSource: 'Indicative — contact to confirm timetable and fare',
+    reverseServiceConfirmed: false,
+  },
+  {
+    id: 'KSM-BSA',
+    slug: 'kisumu-to-busia',
+    originId: 'kisumu',
+    destinationId: 'busia',
+    region: 'Nyanza',
+    intermediateStops: null,
+    operatingDays: 'Daily',
+    operatingDaysStatus: 'indicative',
+    status: 'active',
+    routeStatus: 'indicative',
+    routeSource: 'Indicative — contact to confirm timetable and fare',
+    reverseServiceConfirmed: false,
+  },
+]
+
+/**
  * Reverse routes from destinations back to Nairobi.
  * These are based on the assumption that return service is available on major routes.
  * Status is 'indicative' until confirmed by the operator.
@@ -794,17 +927,19 @@ const REVERSE_ROUTES: BusRoute[] = [
 ]
 
 /**
- * All routes from Nairobi to destinations. Combined from:
+ * All routes from Nairobi to destinations and non-Nairobi routes. Combined from:
  * 1. Published timetable routes (with times and fares)
  * 2. Fare-confirmed routes (with fares, unconfirmed timetables)
  * 3. Unconfirmed routes (no published fare or timetable)
  * 4. Reverse routes (destinations back to Nairobi)
+ * 5. Non-Nairobi routes (direct town-to-town services)
  */
 export const routes: BusRoute[] = [
   ...PUBLISHED_ROUTES,
   ...FARE_CONFIRMED_ROUTES,
   ...UNCONFIRMED_ROUTES,
   ...REVERSE_ROUTES,
+  ...NON_NAIROBI_ROUTES,
 ]
 
 export function getRoute(id: string) {
