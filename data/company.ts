@@ -13,7 +13,7 @@ export const company = {
   /** No WhatsApp number is published by the operator. Add one here once authorised. */
   whatsapp: null as string | null,
   facebook: 'https://www.facebook.com/theguardiancoachLTD/',
-  amenities: ['Reclining seats', 'Charging ports', 'Onboard entertainment', 'Wi-Fi'],
+  amenities: ['Daily services across Kenya', 'Comfortable executive coaches', 'Professional customer service', 'Safe and reliable travel'],
 } as const
 
 export const MAX_PASSENGERS_PER_BOOKING = 8

@@ -58,7 +58,7 @@ export function BookingFlow({
     return (
       <div className="flex flex-col gap-6">
         <p className="rounded-lg border bg-card p-4 text-sm">
-          {to ? 'We do not currently list a service on that route. ' : ''}Choose your route to see available departures.
+          {from && to ? 'We do not currently list a service on that route. ' : ''}Please select your departure town and destination to see available departures.
         </p>
         <div className="rounded-2xl border bg-card p-5">
           <TripSearch initial={{ from, to, date, passengers }} />
@@ -262,10 +262,11 @@ export function BookingFlow({
             <div className="flex justify-between gap-3"><dt className="text-muted-foreground">Departure</dt><dd className="text-right font-medium">{formatTime(schedule?.departureTime ?? null)}</dd></div>
             <div className="flex justify-between gap-3"><dt className="text-muted-foreground">Passengers</dt><dd className="font-medium">{passengers}</dd></div>
             <div className="flex justify-between gap-3"><dt className="text-muted-foreground">Seats</dt><dd className="font-medium">{seats.length ? [...seats].sort((a, b) => +a - +b).join(', ') : '—'}</dd></div>
-            <div className="flex justify-between gap-3"><dt className="text-muted-foreground">Fare each</dt><dd className="font-medium">{formatKes(quote.perPassenger)}</dd></div>
+            <div className="flex justify-between gap-3"><dt className="text-muted-foreground">Fare per passenger</dt><dd className="font-medium">{formatKes(quote.perPassenger)}</dd></div>
+            <div className="flex justify-between gap-3"><dt className="text-muted-foreground">Number of passengers</dt><dd className="font-medium">{passengers}</dd></div>
           </dl>
           <div className="flex items-center justify-between border-t border-dashed pt-3">
-            <span className="font-semibold">Total</span>
+            <span className="font-semibold">Total amount</span>
             <span className="font-heading text-2xl font-extrabold">{formatKes(quote.total)}</span>
           </div>
           <VerificationBadge status={quote.status} />
@@ -274,7 +275,7 @@ export function BookingFlow({
             <span>
               I agree to the{' '}
               <a href="/terms" target="_blank" rel="noopener noreferrer" className="text-primary underline">booking terms</a>
-              {' '}and understand payment is by M-Pesa after confirmation.
+              {' '}and understand that this ticket is a booking confirmation only, valid for travel only after full payment has been completed and confirmed by The Guardian Coach.
             </span>
           </label>
           {formError && (
@@ -288,7 +289,7 @@ export function BookingFlow({
             {submitting && <Loader2 className="size-4 animate-spin" aria-hidden="true" />}
             {submitting ? 'Submitting…' : 'Submit booking'}
           </button>
-          <p className="text-xs text-muted-foreground">No payment is taken on this site. We never ask for your M-Pesa PIN.</p>
+          <p className="text-xs text-muted-foreground">No payment is taken on this site. We never ask for your M-Pesa PIN. Payment is completed after booking confirmation.</p>
         </div>
       </aside>
     </form>

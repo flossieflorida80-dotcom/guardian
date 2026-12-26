@@ -15,12 +15,12 @@ export function HomeHero() {
       />
       <div className="mx-auto flex max-w-6xl flex-col gap-10 px-4 pt-16 pb-12 md:pt-24">
         <div className="flex max-w-2xl flex-col gap-4">
-          <p className="text-sm font-semibold uppercase tracking-widest text-accent">Daily from Nairobi</p>
+          <p className="text-sm font-semibold uppercase tracking-widest text-accent">Daily Services</p>
           <h1 className="text-balance text-4xl font-extrabold leading-tight md:text-6xl">
-            Kisumu, Kisii and Busia. Your seat, booked in minutes.
+            Travel across Kenya. Your seat, booked in minutes.
           </h1>
           <p className="text-pretty text-lg leading-relaxed text-ink-foreground/85">
-            Pick your departure, choose your seat and pay by M-Pesa once we confirm. {company.name} —{' '}
+            Pick your departure town, choose your destination, select your seat and pay by M-Pesa once we confirm. {company.name} —{' '}
             {company.slogan.toLowerCase()}.
           </p>
         </div>

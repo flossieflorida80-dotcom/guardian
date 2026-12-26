@@ -15,7 +15,6 @@ export const destinations: Destination[] = [
     county: 'Kisumu County',
     region: 'Nyanza',
     summary: 'The lakeside city on the shores of Lake Victoria and the hub of the Nyanza region.',
-    image: '/images/dest-kisumu.png',
   },
   {
     id: 'kisii',
@@ -23,7 +22,6 @@ export const destinations: Destination[] = [
     county: 'Kisii County',
     region: 'Nyanza',
     summary: 'A busy highland town set among the green hills of south-western Kenya.',
-    image: '/images/dest-kisii.png',
   },
   {
     id: 'keroka',
@@ -165,7 +163,6 @@ export const destinations: Destination[] = [
     county: 'Busia County',
     region: 'Western',
     summary: "A border town in the Western region, at Kenya's crossing into Uganda.",
-    image: '/images/dest-busia.png',
   },
   {
     id: 'malaba',

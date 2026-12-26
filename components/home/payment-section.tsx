@@ -23,9 +23,10 @@ export function PaymentSection() {
         </p>
         <ul className="flex flex-col gap-3">
           {[
-            'Your booking starts as PENDING until payment is received.',
+            'Your booking starts as PENDING PAYMENT until payment is received.',
             'You get a booking reference immediately to quote when you call.',
-            'Your seat is secured once payment is confirmed.',
+            'Your seat is secured only after payment is confirmed by our team.',
+            'The ticket is a booking confirmation only, valid for travel after full payment.',
           ].map((t) => (
             <li key={t} className="flex items-start gap-3 text-sm leading-relaxed">
               <ShieldCheck className="mt-0.5 size-5 shrink-0 text-success" aria-hidden="true" />

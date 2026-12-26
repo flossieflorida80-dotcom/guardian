@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 import { MAX_PASSENGERS_PER_BOOKING } from '@/data/company'
 import { getDestinationName } from '@/data/destinations'
-import { findRoute, getDestinationIds, getOriginIds, routes } from '@/data/routes'
+import { findRoute, getDestinationsFromOrigin, getOriginIds, routes } from '@/data/routes'
 import { addDays, MAX_ADVANCE_DAYS, todayInNairobi } from '@/lib/date-utils'
 
 const fieldClass =
@@ -18,19 +18,19 @@ export function TripSearch({
 }) {
   const router = useRouter()
   const today = todayInNairobi()
-  const [from, setFrom] = useState(initial?.from ?? 'nairobi')
+  const [from, setFrom] = useState(initial?.from ?? '')
   const [to, setTo] = useState(initial?.to ?? '')
   const [date, setDate] = useState(initial?.date ?? today)
   const [passengers, setPassengers] = useState(initial?.passengers ?? 1)
   const [error, setError] = useState<string | null>(null)
 
-  const destinationOptions = getDestinationIds().filter((id) =>
-    routes.some((r) => r.originId === from && r.destinationId === id),
-  )
+  const destinationOptions = from ? getDestinationsFromOrigin(from).filter((id) => id !== from) : []
 
   function onSubmit(e: React.FormEvent) {
     e.preventDefault()
+    if (!from) return setError('Choose where you are travelling from.')
     if (!to) return setError('Choose where you are travelling to.')
+    if (from === to) return setError('Origin and destination cannot be the same.')
     if (!findRoute(from, to)) return setError('We do not currently list a service on that route. Call us to check.')
     if (!date || date < today) return setError('Choose a travel date from today onwards.')
     setError(null)
@@ -43,7 +43,7 @@ export function TripSearch({
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="flex flex-col gap-1.5">
           <label htmlFor="search-from" className="text-sm font-medium">
-            From
+            Travelling From
           </label>
           <select
             id="search-from"
@@ -54,6 +54,7 @@ export function TripSearch({
               setTo('')
             }}
           >
+            <option value="">Select departure town</option>
             {getOriginIds().map((id) => (
               <option key={id} value={id}>
                 {getDestinationName(id)}
@@ -63,10 +64,10 @@ export function TripSearch({
         </div>
         <div className="flex flex-col gap-1.5">
           <label htmlFor="search-to" className="text-sm font-medium">
-            To
+            Travelling To
           </label>
-          <select id="search-to" className={fieldClass} value={to} onChange={(e) => setTo(e.target.value)}>
-            <option value="">Select destination</option>
+          <select id="search-to" className={fieldClass} value={to} onChange={(e) => setTo(e.target.value)} disabled={!from}>
+            <option value="">{!from ? 'Select departure first' : 'Select destination'}</option>
             {destinationOptions.map((id) => (
               <option key={id} value={id}>
                 {getDestinationName(id)}

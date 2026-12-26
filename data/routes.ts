@@ -630,15 +630,181 @@ const UNCONFIRMED_ROUTES: BusRoute[] = [
 ]
 
 /**
+ * Reverse routes from destinations back to Nairobi.
+ * These are based on the assumption that return service is available on major routes.
+ * Status is 'indicative' until confirmed by the operator.
+ */
+const REVERSE_ROUTES: BusRoute[] = [
+  // Mombasa - Nairobi (confirmed fare)
+  {
+    id: 'MBA-NBO',
+    slug: 'mombasa-to-nairobi',
+    originId: 'mombasa',
+    destinationId: 'nairobi',
+    region: 'Coastal',
+    intermediateStops: null,
+    operatingDays: 'Daily',
+    operatingDaysStatus: 'indicative',
+    status: 'active',
+    routeStatus: 'indicative',
+    routeSource: 'Published fare reference — timetable unconfirmed',
+    reverseServiceConfirmed: false,
+  },
+  // Major Western routes back to Nairobi
+  {
+    id: 'KSM-NBO',
+    slug: 'kisumu-to-nairobi',
+    originId: 'kisumu',
+    destinationId: 'nairobi',
+    region: 'Nyanza',
+    intermediateStops: null,
+    operatingDays: 'Daily',
+    operatingDaysStatus: 'indicative',
+    status: 'active',
+    routeStatus: 'indicative',
+    routeSource: 'Indicative — return service assumed on major route',
+    reverseServiceConfirmed: false,
+  },
+  {
+    id: 'KSI-NBO',
+    slug: 'kisii-to-nairobi',
+    originId: 'kisii',
+    destinationId: 'nairobi',
+    region: 'Nyanza',
+    intermediateStops: null,
+    operatingDays: 'Daily',
+    operatingDaysStatus: 'indicative',
+    status: 'active',
+    routeStatus: 'indicative',
+    routeSource: 'Indicative — return service assumed on major route',
+    reverseServiceConfirmed: false,
+  },
+  {
+    id: 'BSA-NBO',
+    slug: 'busia-to-nairobi',
+    originId: 'busia',
+    destinationId: 'nairobi',
+    region: 'Western',
+    intermediateStops: null,
+    operatingDays: 'Daily',
+    operatingDaysStatus: 'indicative',
+    status: 'active',
+    routeStatus: 'indicative',
+    routeSource: 'Indicative — return service assumed on major route',
+    reverseServiceConfirmed: false,
+  },
+  {
+    id: 'EDL-NBO',
+    slug: 'eldoret-to-nairobi',
+    originId: 'eldoret',
+    destinationId: 'nairobi',
+    region: 'Rift Valley',
+    intermediateStops: null,
+    operatingDays: 'Daily',
+    operatingDaysStatus: 'indicative',
+    status: 'active',
+    routeStatus: 'indicative',
+    routeSource: 'Indicative — return service assumed on major route',
+    reverseServiceConfirmed: false,
+  },
+  {
+    id: 'KGM-NBO',
+    slug: 'kakamega-to-nairobi',
+    originId: 'kakamega',
+    destinationId: 'nairobi',
+    region: 'Western',
+    intermediateStops: null,
+    operatingDays: 'Daily',
+    operatingDaysStatus: 'indicative',
+    status: 'active',
+    routeStatus: 'indicative',
+    routeSource: 'Indicative — return service assumed on major route',
+    reverseServiceConfirmed: false,
+  },
+  {
+    id: 'HBY-NBO',
+    slug: 'homa-bay-to-nairobi',
+    originId: 'homa-bay',
+    destinationId: 'nairobi',
+    region: 'Nyanza',
+    intermediateStops: null,
+    operatingDays: 'Daily',
+    operatingDaysStatus: 'indicative',
+    status: 'active',
+    routeStatus: 'indicative',
+    routeSource: 'Indicative — return service assumed on major route',
+    reverseServiceConfirmed: false,
+  },
+  {
+    id: 'BGM-NBO',
+    slug: 'bungoma-to-nairobi',
+    originId: 'bungoma',
+    destinationId: 'nairobi',
+    region: 'Western',
+    intermediateStops: null,
+    operatingDays: 'Daily',
+    operatingDaysStatus: 'indicative',
+    status: 'active',
+    routeStatus: 'indicative',
+    routeSource: 'Indicative — return service assumed on major route',
+    reverseServiceConfirmed: false,
+  },
+  {
+    id: 'KTL-NBO',
+    slug: 'kitale-to-nairobi',
+    originId: 'kitale',
+    destinationId: 'nairobi',
+    region: 'Rift Valley',
+    intermediateStops: null,
+    operatingDays: 'Daily',
+    operatingDaysStatus: 'indicative',
+    status: 'active',
+    routeStatus: 'indicative',
+    routeSource: 'Indicative — return service assumed on major route',
+    reverseServiceConfirmed: false,
+  },
+  {
+    id: 'KRC-NBO',
+    slug: 'kericho-to-nairobi',
+    originId: 'kericho',
+    destinationId: 'nairobi',
+    region: 'Rift Valley',
+    intermediateStops: null,
+    operatingDays: 'Daily',
+    operatingDaysStatus: 'indicative',
+    status: 'active',
+    routeStatus: 'indicative',
+    routeSource: 'Indicative — return service assumed on major route',
+    reverseServiceConfirmed: false,
+  },
+  {
+    id: 'NKR-NBO',
+    slug: 'nakuru-to-nairobi',
+    originId: 'nakuru',
+    destinationId: 'nairobi',
+    region: 'Rift Valley',
+    intermediateStops: null,
+    operatingDays: 'Daily',
+    operatingDaysStatus: 'indicative',
+    status: 'active',
+    routeStatus: 'indicative',
+    routeSource: 'Indicative — return service assumed on major route',
+    reverseServiceConfirmed: false,
+  },
+]
+
+/**
  * All routes from Nairobi to destinations. Combined from:
  * 1. Published timetable routes (with times and fares)
  * 2. Fare-confirmed routes (with fares, unconfirmed timetables)
  * 3. Unconfirmed routes (no published fare or timetable)
+ * 4. Reverse routes (destinations back to Nairobi)
  */
 export const routes: BusRoute[] = [
   ...PUBLISHED_ROUTES,
   ...FARE_CONFIRMED_ROUTES,
   ...UNCONFIRMED_ROUTES,
+  ...REVERSE_ROUTES,
 ]
 
 export function getRoute(id: string) {
@@ -661,4 +827,8 @@ export function getOriginIds() {
 
 export function getDestinationIds() {
   return [...new Set(routes.map((r) => r.destinationId))]
+}
+
+export function getDestinationsFromOrigin(originId: string) {
+  return [...new Set(routes.filter((r) => r.originId === originId && r.status === 'active').map((r) => r.destinationId))]
 }

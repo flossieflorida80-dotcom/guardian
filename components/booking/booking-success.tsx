@@ -1,4 +1,4 @@
-import { CheckCircle2 } from 'lucide-react'
+import { CheckCircle2, Download } from 'lucide-react'
 import Link from 'next/link'
 import { company } from '@/data/company'
 import { formatTime, formatTravelDate } from '@/lib/date-utils'
@@ -16,15 +16,47 @@ export function BookingSuccess({ booking, customerNotified }: { booking: Confirm
     ['Total', formatKes(booking.totalKes)],
     ['M-Pesa number', formatKenyanPhone(booking.mpesaPhone)],
   ]
+
+  const handleDownloadTicket = async () => {
+    try {
+      const response = await fetch(`/api/ticket/${booking.reference}`, {
+        method: 'GET',
+      })
+      if (!response.ok) {
+        throw new Error('Failed to generate ticket')
+      }
+      const blob = await response.blob()
+      const url = window.URL.createObjectURL(blob)
+      const a = document.createElement('a')
+      a.href = url
+      a.download = `Guardian-COACH-Ticket-${booking.reference}.pdf`
+      document.body.appendChild(a)
+      a.click()
+      window.URL.revokeObjectURL(url)
+      document.body.removeChild(a)
+    } catch (error) {
+      console.error('Download failed:', error)
+      alert('Failed to download ticket. Please try again or contact support.')
+    }
+  }
+
   return (
     <section aria-labelledby="success-h" role="status" className="mx-auto flex max-w-xl flex-col gap-6 rounded-2xl border bg-card p-6 md:p-8">
       <div className="flex flex-col items-center gap-3 text-center">
         <CheckCircle2 className="size-12 text-success" aria-hidden="true" />
-        <h2 id="success-h" className="text-2xl font-bold">Booking request received</h2>
-        <p className="text-sm text-muted-foreground">Your reference</p>
+        <h2 id="success-h" className="text-2xl font-bold">Booking Submitted Successfully!</h2>
+        <p className="text-sm text-muted-foreground">Your booking reference</p>
         <p className="rounded-lg bg-secondary px-4 py-2 font-heading text-2xl font-extrabold tracking-wider">{booking.reference}</p>
-        <span className="rounded-full bg-accent px-3 py-1 text-xs font-bold text-accent-foreground">Payment: PENDING</span>
+        <span className="rounded-full bg-accent px-3 py-1 text-xs font-bold text-accent-foreground">PAYMENT STATUS: PENDING PAYMENT</span>
       </div>
+
+      <div className="rounded-lg bg-amber-50 border border-amber-200 p-4">
+        <h3 className="font-bold text-sm text-amber-900 mb-2">IMPORTANT PAYMENT NOTICE</h3>
+        <p className="text-xs text-amber-800 leading-relaxed">
+          This ticket is a booking confirmation only and is valid for travel only after full payment has been completed and confirmed by The Guardian Coach. The applicable payment instructions will be sent by our support team, or you will receive a payment prompt on your registered phone number where that payment option is available. Please complete payment to secure your booking. Your booking will only be approved after payment has been successfully received and verified.
+        </p>
+      </div>
+
       <dl className="divide-y rounded-xl border text-sm">
         {rows.map(([k, v]) => (
           <div key={k} className="flex justify-between gap-4 px-4 py-2.5">
@@ -33,6 +65,15 @@ export function BookingSuccess({ booking, customerNotified }: { booking: Confirm
           </div>
         ))}
       </dl>
+
+      <button
+        onClick={handleDownloadTicket}
+        className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 font-semibold text-primary-foreground hover:bg-primary/90"
+      >
+        <Download className="size-4" aria-hidden="true" />
+        Download Ticket
+      </button>
+
       <div className="flex flex-col gap-2 text-sm leading-relaxed">
         <p>
           Our team will confirm your booking and send an M-Pesa prompt to {formatKenyanPhone(booking.mpesaPhone)}. Your

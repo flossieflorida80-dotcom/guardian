@@ -73,23 +73,43 @@ export function operatorEmail(b: ConfirmedBooking) {
 }
 
 export function customerEmail(b: ConfirmedBooking) {
-  const subject = `We received your booking – ${b.reference}`
+  const subject = `Guardian Coach – Booking Received – ${b.reference}`
   const phones = company.phones.map((p) => p.display).join(' / ')
-  const intro = `Hi ${escapeHtml(b.fullName.split(' ')[0])}, thank you for choosing ${escapeHtml(company.name)}. Your booking request has been received and is <strong>PENDING</strong>. Please wait for the M-Pesa payment prompt on <strong>${escapeHtml(formatKenyanPhone(b.mpesaPhone))}</strong>. Your seat is secured only after payment is confirmed.`
+  const intro = `Dear ${escapeHtml(b.fullName.split(' ')[0])}, thank you for choosing The Guardian Coach. We have successfully received your bus booking request.`
+  const paymentNotice = `
+<div style="margin:16px 0;padding:12px;background:#fff3cd;border:1px solid #ffc107;border-radius:8px">
+<p style="margin:0 0 8px;font-size:14px;font-weight:700;color:#856404">IMPORTANT PAYMENT INFORMATION</p>
+<p style="margin:0;font-size:13px;line-height:1.5;color:#856404">Your booking will only be approved after payment has been successfully completed and verified. Our support team will send you the applicable payment instructions, or you may receive a payment prompt on your registered phone number where available. Please complete the payment to secure your booking.</p>
+</div>`
   const html = shell(
-    'Booking request received',
+    'Booking Received',
     intro,
     `<table style="width:100%;border-collapse:collapse">${table(b)}</table>
-<p style="margin:16px 0 0;font-size:13px;line-height:1.5;color:#4a5668">Questions? Call ${escapeHtml(phones)} or reply to ${escapeHtml(company.email)}. Quote your reference ${escapeHtml(b.reference)}.</p>`,
+${paymentNotice}
+<p style="margin:16px 0 0;font-size:13px;line-height:1.5;color:#4a5668">Your ticket is attached or available through the booking download link. Please remember that it is only applicable for travel after full payment has been confirmed.</p>
+<p style="margin:16px 0 0;font-size:13px;line-height:1.5;color:#4a5668">Questions? Call ${escapeHtml(phones)} or reply to ${escapeHtml(company.email)}. Quote your reference ${escapeHtml(b.reference)}.</p>
+<p style="margin:8px 0 0;font-size:13px;line-height:1.5;color:#4a5668">Thank you for travelling with The Guardian Coach.</p>
+<p style="margin:8px 0 0;font-size:13px;line-height:1.5;color:#4a5668">Kind regards,<br>The Guardian Coach Customer Support Team.</p>`,
   )
   const text = [
-    `Booking request received – ${b.reference}`,
+    `Guardian Coach – Booking Received – ${b.reference}`,
     '',
-    'Your booking is PENDING. Wait for the M-Pesa payment prompt. Your seat is secured only after payment is confirmed.',
+    intro,
+    '',
+    'IMPORTANT PAYMENT INFORMATION',
+    'Your booking will only be approved after payment has been successfully completed and verified.',
+    'Our support team will send you the applicable payment instructions, or you may receive a payment prompt on your registered phone number where available.',
+    'Please complete the payment to secure your booking.',
     '',
     ...rows(b).map(([k, v]) => `${k}: ${v}`),
     '',
+    'Your ticket is attached or available through the booking download link. Please remember that it is only applicable for travel after full payment has been confirmed.',
+    '',
     `Questions? Call ${phones} or email ${company.email}.`,
+    '',
+    'Thank you for travelling with The Guardian Coach.',
+    'Kind regards,',
+    'The Guardian Coach Customer Support Team.',
   ].join('\n')
   return { subject, html, text }
 }

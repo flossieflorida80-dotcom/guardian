@@ -26,14 +26,14 @@ export function RouteCards() {
       </div>
 
       <ul className="mt-8 grid gap-6 md:grid-cols-3">
-        {routes.map((route) => {
+        {routes.slice(0, 9).map((route) => {
           const dest = getDestination(route.destinationId)
           const fare = getFare(route.id)
           const firstDeparture = getSchedulesForRoute(route.id)[0]
           return (
             <li key={route.id} className="group flex flex-col overflow-hidden rounded-xl border bg-card">
-              <div className="relative aspect-[4/3] overflow-hidden">
-                {dest?.image && (
+              <div className="relative aspect-[4/3] overflow-hidden bg-secondary">
+                {dest?.image ? (
                   <Image
                     src={dest.image}
                     alt={`${dest.name}, ${dest.county}`}
@@ -41,6 +41,10 @@ export function RouteCards() {
                     sizes="(min-width: 768px) 33vw, 100vw"
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
+                ) : (
+                  <div className="flex h-full items-center justify-center text-muted-foreground">
+                    <span className="text-4xl font-heading font-bold">{dest?.name?.charAt(0) || '?'}</span>
+                  </div>
                 )}
               </div>
               <div className="flex flex-1 flex-col gap-4 p-5">
