@@ -2,6 +2,12 @@
 const nextConfig = {
   images: {
     formats: ['image/avif', 'image/webp'],
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'the-guardian.co.ke',
+      },
+    ],
   },
   allowedDevOrigins: ['127.0.0.1'],
   async headers() {

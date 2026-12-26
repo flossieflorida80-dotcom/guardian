@@ -16,6 +16,12 @@ export const metadata: Metadata = {
   description:
     'Book your seat on The Guardian Coach daily services from Nairobi to Kisumu, Kisii and Busia. Choose your seat, submit your booking and pay by M-Pesa. The Best Ahead of the Rest.',
   generator: 'v0.app',
+  metadataBase: new URL('https://the-guardian.co.ke'),
+  openGraph: {
+    url: 'https://the-guardian.co.ke',
+    siteName: 'The Guardian Coach',
+    locale: 'en_KE',
+  },
   icons: {
     icon: [
       { url: '/icon-light-32x32.png', media: '(prefers-color-scheme: light)' },
