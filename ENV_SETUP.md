@@ -8,7 +8,7 @@ The Guardian Coach requires the following environment variables to be configured
 
 ```bash
 RESEND_API_KEY=your_resend_api_key_here
-RESEND_FROM_EMAIL=theguardianbus@gmail.com
+BOOKING_SENDER_EMAIL=noreply@the-guardian.co.ke
 BOOKING_RECEIVER_EMAIL=theguardianbus@gmail.com
 ```
 
@@ -48,7 +48,7 @@ Add these environment variables in your Vercel project settings:
 | Name | Value | Environment |
 |------|-------|-------------|
 | RESEND_API_KEY | Your Resend API key | Production, Preview, Development |
-| RESEND_FROM_EMAIL | theguardianbus@gmail.com | Production, Preview, Development |
+| BOOKING_SENDER_EMAIL | noreply@the-guardian.co.ke | Production, Preview, Development |
 | BOOKING_RECEIVER_EMAIL | theguardianbus@gmail.com | Production, Preview, Development |
 
 ## Security Notes

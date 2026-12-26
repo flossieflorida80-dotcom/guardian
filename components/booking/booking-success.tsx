@@ -19,7 +19,18 @@ export function BookingSuccess({ booking, customerNotified }: { booking: Confirm
 
   const handleDownloadTicket = async () => {
     try {
-      const response = await fetch(`/api/ticket/${booking.reference}`, {
+      const params = new URLSearchParams({
+        fullName: booking.fullName,
+        origin: booking.origin,
+        destination: booking.destination,
+        travelDate: booking.travelDate,
+        departureTime: booking.departureTime || 'TBC',
+        passengers: String(booking.passengers),
+        seats: booking.seats.join(', '),
+        totalKes: String(booking.totalKes),
+        farePerPassenger: String(booking.farePerPassenger),
+      })
+      const response = await fetch(`/api/ticket/${booking.reference}?${params.toString()}`, {
         method: 'GET',
       })
       if (!response.ok) {

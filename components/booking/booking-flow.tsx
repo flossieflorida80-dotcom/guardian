@@ -1,6 +1,6 @@
 'use client'
 
-import { Loader2 } from 'lucide-react'
+import { Check, Loader2 } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { BookingSuccess } from '@/components/booking/booking-success'
 import { SeatMap } from '@/components/booking/seat-map'
@@ -57,6 +57,10 @@ export function BookingFlow({
   if (!routeId) {
     return (
       <div className="flex flex-col gap-6">
+        <div className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
+          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-primary-foreground text-xs">1</span>
+          STEP 1 – SELECT YOUR JOURNEY
+        </div>
         <p className="rounded-lg border bg-card p-4 text-sm">
           {from && to ? 'We do not currently list a service on that route. ' : ''}Please select your departure town and destination to see available departures.
         </p>
@@ -68,6 +72,14 @@ export function BookingFlow({
   }
 
   if (result) return <BookingSuccess {...result} />
+
+  const steps = [
+    { step: 1, label: 'Select Journey', active: false },
+    { step: 2, label: 'Choose Departure', active: true },
+    { step: 3, label: 'Select Seats', active: false },
+    { step: 4, label: 'Your Details', active: false },
+    { step: 5, label: 'Review & Submit', active: false },
+  ]
 
   const schedule = schedules.find((s) => s.id === scheduleId)
   const layout = schedule ? getSeatLayout(schedule.seatLayoutId) : undefined
@@ -147,9 +159,23 @@ export function BookingFlow({
 
   return (
     <form onSubmit={onSubmit} noValidate className="grid gap-8 lg:grid-cols-3">
-      <div className="flex flex-col gap-8 lg:col-span-2">
+      <div className="flex flex-col gap-6 lg:col-span-2">
+        <div className="flex items-center gap-2 overflow-x-auto pb-2 text-sm font-medium text-muted-foreground">
+          {steps.map((s) => (
+            <div key={s.step} className="flex items-center gap-2 whitespace-nowrap">
+              <span className={cn(
+                'flex h-6 w-6 items-center justify-center rounded-full text-xs',
+                s.active ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground'
+              )}>
+                {s.step}
+              </span>
+              <span className={s.active ? 'text-foreground' : ''}>{s.label}</span>
+              {s.step < steps.length && <span className="mx-1 text-muted-foreground">→</span>}
+            </div>
+          ))}
+        </div>
         <section aria-labelledby="dep-h" className="flex flex-col gap-4">
-          <h2 id="dep-h" className="text-xl font-bold">1. Choose departure</h2>
+          <h2 id="dep-h" className="text-xl font-bold">STEP 2 – CHOOSE YOUR DEPARTURE</h2>
           <div role="radiogroup" aria-labelledby="dep-h" className="flex flex-col gap-3">
             {schedules.map((s) => (
               <label
@@ -191,7 +217,7 @@ export function BookingFlow({
         {layout && schedule && (
           <section aria-labelledby="seat-h" className="flex flex-col gap-4">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h2 id="seat-h" className="text-xl font-bold">2. Pick {passengers > 1 ? `${passengers} seats` : 'your seat'}</h2>
+              <h2 id="seat-h" className="text-xl font-bold">STEP 3 – SELECT YOUR SEAT</h2>
               <p className="text-sm text-muted-foreground" aria-live="polite">
                 {seats.length} of {passengers} selected
               </p>
@@ -204,7 +230,7 @@ export function BookingFlow({
         )}
 
         <section aria-labelledby="det-h" className="flex flex-col gap-4">
-          <h2 id="det-h" className="text-xl font-bold">3. Your details</h2>
+          <h2 id="det-h" className="text-xl font-bold">STEP 4 – ENTER YOUR DETAILS</h2>
           <div className="grid gap-4 sm:grid-cols-2">
             {fields.map((f) => {
               if (f.name === 'mpesaPhone' && sameAsPhone) return null
@@ -255,7 +281,7 @@ export function BookingFlow({
 
       <aside className="lg:col-span-1">
         <div className="sticky top-24 flex flex-col gap-4 rounded-2xl border bg-card p-5">
-          <h2 className="text-lg font-bold">Trip summary</h2>
+          <h2 className="text-lg font-bold">STEP 5 – REVIEW AND SUBMIT</h2>
           <dl className="flex flex-col gap-2 text-sm">
             <div className="flex justify-between gap-3"><dt className="text-muted-foreground">Route</dt><dd className="text-right font-medium">{getDestinationName(from)} → {getDestinationName(to)}</dd></div>
             <div className="flex justify-between gap-3"><dt className="text-muted-foreground">Date</dt><dd className="text-right font-medium">{formatTravelDate(date)}</dd></div>
@@ -287,7 +313,7 @@ export function BookingFlow({
             className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-5 py-3.5 font-semibold text-primary-foreground hover:bg-primary/90 disabled:opacity-60"
           >
             {submitting && <Loader2 className="size-4 animate-spin" aria-hidden="true" />}
-            {submitting ? 'Submitting…' : 'Submit booking'}
+            {submitting ? 'Submitting…' : 'CONFIRM BOOKING'}
           </button>
           <p className="text-xs text-muted-foreground">No payment is taken on this site. We never ask for your M-Pesa PIN. Payment is completed after booking confirmation.</p>
         </div>

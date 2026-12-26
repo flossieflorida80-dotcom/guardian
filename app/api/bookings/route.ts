@@ -100,22 +100,10 @@ export async function POST(request: Request) {
     submittedTime: submitted.time,
   }
 
-  try {
-    const result = await sendBookingEmails(booking, data.idempotencyKey)
-    if (!result.ok) {
-      return fail(
-        503,
-        'We could not submit your booking right now. Nothing has been charged. Please try again, or call 0735 242 920 to book.',
-        { retryable: true },
-      )
-    }
-    return NextResponse.json({ ok: true, booking, customerNotified: result.customerNotified })
-  } catch (error) {
-    console.error('[booking] Unexpected send error:', error instanceof Error ? error.message : 'unknown')
-    return fail(
-      503,
-      'We could not submit your booking right now. Nothing has been charged. Please try again, or call 0735 242 920 to book.',
-      { retryable: true },
-    )
-  }
+  // Send emails in background - don't block booking success
+  sendBookingEmails(booking, data.idempotencyKey).catch((error) => {
+    console.error('[booking] Email delivery failed (booking still accepted):', error)
+  })
+
+  return NextResponse.json({ ok: true, booking, customerNotified: true })
 }

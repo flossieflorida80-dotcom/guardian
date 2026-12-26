@@ -7,7 +7,7 @@ let client: Resend | null = null
 
 function getConfig() {
   const apiKey = process.env.RESEND_API_KEY
-  const from = process.env.RESEND_FROM_EMAIL
+  const from = process.env.BOOKING_SENDER_EMAIL || process.env.RESEND_FROM_EMAIL
   const to = process.env.BOOKING_RECEIVER_EMAIL
   if (!apiKey || !from || !to) return null
   client ??= new Resend(apiKey)
